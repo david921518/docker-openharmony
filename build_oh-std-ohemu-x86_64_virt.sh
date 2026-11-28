@@ -24,9 +24,6 @@ sudo apt-get install -y git-lfs
 #export ALL_PROXY=http://127.0.0.1:7897/
 #export ALL_PROXY=http://192.168.0.138:7897/
 
-#git config --global url."https://mirrors.ustc.edu.cn/aosp/".insteadOf https://android.googlesource.com/
-#git config --global url."https://gitclone.com/github.com/LineageOS/".insteadOf https://github.com/LineageOS/
-
 #git config --global http.postBuffer 524288000
 #git config --global http.maxRequestBuffer 100M
 #git config --global http.version HTTP/1.1
@@ -46,10 +43,28 @@ repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
 #3) Apply all Patches
 
-source build_oh-std-qemu-x86_64_env
+source build_oh-std-ohemu-x86_64_virt_env
 
 #./build.sh --product-name rk3568 --ccache | tee b_$(date '+%Y%m%d_%H%M%S').log
 ./build.sh --product-name x86_64_virt \
   --deps-guard=false \
   --gn-args runtime_core_enable_codegen=false \
-  --ccache | tee b_$(date '+%Y%m%d_%H%M%S').log
+  --ccache \
+  --gn-args enable_notice_collection=false \
+  --disable-package-image \
+  --gn-args enable_lto_O0=true \
+  --gn-args skip_generate_module_list_file=true \
+  --disable-part-of-post-build output_part_rom_status \
+  --disable-part-of-post-build get_warning_list \
+  --disable-part-of-post-build compute_overlap_rate \
+  --gn-args load_test_config=false \
+  --gn-args use_thin_lto=false \
+  --keep-ninja-going \
+  --ninja-args=-j4 | tee b_$(date '+%Y%m%d_%H%M%S').log
+
+
+#cd out/x86_64_virt/packages/phone/images
+#./qemu_run.sh run --display vnc --background --accel kvm --runtime-root ~/oh_env/qemu00
+#./qemu_run.sh status --instance 00
+# 默认端口：hdc=5555、VNC=5921、GDB=1234
+

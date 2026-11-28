@@ -7,7 +7,7 @@ cd $(dirname $0)
 SOURCE=$(pwd)/OHOS
 CCACHE=$(pwd)/ccache
 CONTAINER_HOME=/home/openharmony
-CONTAINER=ohos-qemu-x86_64
+CONTAINER=ohos-ohemu-x86_64_virt
 REPOSITORY=david921518/openharmony
 TAG=OpenHarmony-v7.0-Release
 FORCE_BUILD=0

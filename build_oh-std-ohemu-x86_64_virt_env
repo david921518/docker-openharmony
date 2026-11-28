@@ -1,0 +1,9 @@
+export USE_CCACHE=1
+ccache -M 50G
+export CCACHE_COMPRESS=1
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64    # ANTLR 需要 Java 11+
+export NO_DEVTOOL=1
+export CCACHE_BASE=$PWD && export CCACHE_MAXSIZE=50G
+
+export WITH_SU=true
+#export WITH_TWRP=true

@@ -56,7 +56,7 @@ RUN sed -i "s@http://.*archive.ubuntu.com@http://repo.huaweicloud.com@g" /etc/ap
 	&& ln -s /usr/bin/python3.10 /usr/bin/python3 \
 	&& ln -s /usr/bin/python3.10 /usr/bin/python3m \
 	&& ln -s /usr/bin/python3.10 /usr/bin/python \
-	&& wget -c https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 -O /usr/bin/repo \
+	&& curl https://raw.gitcode.com/gitcode-dev/repo/raw/main/repo-py3 -o /usr/bin/repo \
 	&& chmod +x /usr/bin/repo \
 	&& tar -jxvf /home/tools/clang-530132-linux-x86_64.tar.bz2 -C /home/tools \
 	&& mv /home/tools/clang-530132 /home/tools/llvm \
