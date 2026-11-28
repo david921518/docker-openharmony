@@ -6,8 +6,8 @@ sudo apt-get update && \
 sudo apt-get install -y apt-utils
 
 sudo apt-get upgrade -y
-sudo apt-get install -y python3
-sudo apt-get install -y python-is-python3
+#sudo apt-get install -y python3
+#sudo apt-get install -y python-is-python3
 sudo apt-get install -y git-lfs
 
 git config --global user.email "david921518@qq.com"
@@ -25,6 +25,6 @@ git config --global gc.auto 0
 #git lfs install
 #git lfs install --skip-repo
 
-export PATH="/home/tools/llvm/bin:/home/tools/ninja:/home/tools/node-v18.17.1-linux-x64/bin:/home/tools/gn:/home/tools/jdk21/jdk-21.0.2/bin:/home/openharmony/.local/bin:/usr/local/bin:${PATH}"
-export SETUPTOOLS_SCM_PRETEND_VERSION=0.35.0
+#export PATH="/home/tools/llvm/bin:/home/tools/ninja:/home/tools/node-v18.17.1-linux-x64/bin:/home/tools/gn:/home/tools/jdk21/jdk-21.0.2/bin:/home/openharmony/.local/bin:/usr/local/bin:${PATH}"
+#export SETUPTOOLS_SCM_PRETEND_VERSION=0.35.0
 

@@ -4,9 +4,9 @@ set -euo pipefail
 
 cd $(dirname $0)
 
-SOURCE=$(pwd)/openharmony
+SOURCE=$(pwd)/OHOS
 CCACHE=$(pwd)/ccache
-CONTAINER_HOME=/home
+CONTAINER_HOME=/home/openharmony
 CONTAINER=ohos-qemu-x86_64
 REPOSITORY=david921518/openharmony
 TAG=OpenHarmony-v7.0-Release
@@ -67,7 +67,7 @@ if [[ $IS_RUNNING == "true" ]]; then
 elif [[ $IS_RUNNING == "false" ]]; then
 	docker start -i $CONTAINER
 else
-	docker run $PRIVILEGED -v $SOURCE:$CONTAINER_HOME/openharmony:Z -v $CCACHE:/srv/ccache:Z -i -t $ENVIRONMENT --name $CONTAINER $REPOSITORY:$TAG
+	docker run $PRIVILEGED -v $SOURCE:$CONTAINER_HOME/OHOS:Z -v $CCACHE:/srv/ccache:Z -i -t $ENVIRONMENT --name $CONTAINER $REPOSITORY:$TAG
 fi
 
 exit $?

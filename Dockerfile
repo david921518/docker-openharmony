@@ -16,17 +16,14 @@ ENV \
     LC_ALL=en_US.UTF-8 \
 # Timezone
     TZ=Asia/Shanghai \
+    SETUPTOOLS_SCM_PRETEND_VERSION=0.35.0 \
 # Extra include PATH, it may not include /usr/local/(s)bin on some systems
-    PATH="/home/tools/llvm/bin:/home/tools/ninja:/home/tools/node-v18.17.1-linux-x64/bin:/home/tools/gn:/home/tools/jdk21/jdk-21.0.2/bin:/home/openharmony/.local/bin:/usr/local/bin:${PATH}" \
-    SETUPTOOLS_SCM_PRETEND_VERSION=0.35.0
-
-
-VOLUME /home/openharmony
-VOLUME /srv/ccache
+    PATH="/home/tools/llvm/bin:/home/tools/ninja:/home/tools/node-v18.17.1-linux-x64/bin:/home/tools/gn:/home/tools/jdk21/jdk-21.0.2/bin:/home/openharmony/.local/bin:/usr/local/bin:${PATH}"
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN sed -i "s@http://.*archive.ubuntu.com@http://repo.huaweicloud.com@g" /etc/apt/sources.list \
 	&& sed -i "s@http://.*security.ubuntu.com@http://repo.huaweicloud.com@g" /etc/apt/sources.list \
+	&& export DEBIAN_FRONTEND=noninteractive \
 	&& apt-get update -y \
 	&& apt-get install -y apt-utils \
 	&& apt-get install -y --no-install-recommends locales \
@@ -59,7 +56,7 @@ RUN sed -i "s@http://.*archive.ubuntu.com@http://repo.huaweicloud.com@g" /etc/ap
 	&& ln -s /usr/bin/python3.10 /usr/bin/python3 \
 	&& ln -s /usr/bin/python3.10 /usr/bin/python3m \
 	&& ln -s /usr/bin/python3.10 /usr/bin/python \
-	&& curl https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 > /usr/bin/repo \
+	&& wget -c https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 -O /usr/bin/repo \
 	&& chmod +x /usr/bin/repo \
 	&& tar -jxvf /home/tools/clang-530132-linux-x86_64.tar.bz2 -C /home/tools \
 	&& mv /home/tools/clang-530132 /home/tools/llvm \
@@ -72,6 +69,7 @@ RUN sed -i "s@http://.*archive.ubuntu.com@http://repo.huaweicloud.com@g" /etc/ap
 	&& ln -s /home/tools/node-v18.17.1-linux-x64/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 	&& ln -s /home/tools/node-v18.17.1-linux-x64/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
 	&& ln -s /home/tools/jdk21/jdk-21.0.2/bin/java /usr/local/bin/java \
+	&& mkdir -p /home/openharmony \
 	&& cd /home/openharmony \
 	&& update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100 \
 	&& update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 100 \
@@ -94,6 +92,7 @@ RUN sed -i "s@http://.*archive.ubuntu.com@http://repo.huaweicloud.com@g" /etc/ap
 	&& ../configure --target-list=arm-softmmu \
 	&& make -j \
 	&& make install \
+	&& mkdir -p /home/openharmony \
 	&& cd /home/openharmony \
 	&& rm -rf /home/tools/*.tar \
 	&& rm -rf /home/tools/*.gz \
@@ -119,13 +118,25 @@ RUN \
     chmod 0440 /etc/sudoers.d/openharmony && \
     chown -R "${hostuid}:${hostgid}" /home/openharmony
 
-ADD startup.sh /home/startup.sh
-RUN chmod a+x /home/startup.sh
+# RUN curl https://storage.googleapis.com/git-repo-downloads/repo > /usr/local/bin/repo \
+#  && chmod a+x /usr/local/bin/repo
+
+# RUN curl https://mirrors.tuna.tsinghua.edu.cn/git/git-repo > /usr/local/bin/repo \
+#  && chmod a+x /usr/local/bin/repo
+
+# Add sudo permission
+#RUN echo "build ALL=NOPASSWD: ALL" > /etc/sudoers.d/openharmony
+
+ADD startup.sh /home/openharmony/startup.sh
+RUN chmod a+x /home/openharmony/startup.sh
 
 # Fix ownership
 RUN chown -R openharmony:openharmony /home/openharmony
 
+VOLUME /home/openharmony/OHOS
+VOLUME /srv/ccache
+
 USER openharmony
 WORKDIR /home/openharmony
 
-CMD /home/startup.sh
+CMD /home/openharmony/startup.sh
