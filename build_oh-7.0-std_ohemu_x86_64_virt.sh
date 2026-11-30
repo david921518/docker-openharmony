@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# build OpenHarmony v7.0 Release for ohemu x86_64_virt
+
 sudo apt-get update
 sudo apt-get upgrade -y
 sudo apt-get install -y apt-utils
@@ -35,15 +37,26 @@ git lfs install --skip-repo
 repo init -u https://gitcode.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v7.0-Release --no-repo-verify --no-clone-bundle
 #repo init -u https://gitcode.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v7.0-Release --no-repo-verify --git-lfs --no-clone-bundle
 
-#mkdir -p .repo/local_manifests
-#cp -f manifest-oh-7.0/local_manifest.xml .repo/local_manifests/
+mkdir -p .repo/local_manifests
+cp -f manifest-oh-7.0/local_manifest.xml .repo/local_manifests/
+cp -f manifest-oh-7.0/*.patch .repo/local_manifests/
 
 #repo sync -c -j1 --force-sync
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
-#3) Apply all Patches
+repo forall -c 'git lfs pull'
 
-source build_oh-std-ohemu-x86_64_virt_env
+# download prebuilts
+bash build/prebuilts_download.sh
+
+#3) Apply all Patches
+patch -p1 < .repo/local_manifests/build_tool_use_node_18.patch
+
+cd vendor/ohemu
+patch -p1 < ../../.repo/local_manifests/ohemu_drivers_peripheral_audio_vendor_alsa_path_not_supported.patch
+cd ../../
+
+source build_oh-7.0-std_ohemu_x86_64_virt_env
 
 #./build.sh --product-name rk3568 --ccache | tee b_$(date '+%Y%m%d_%H%M%S').log
 ./build.sh --product-name x86_64_virt \
