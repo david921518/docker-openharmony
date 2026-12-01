@@ -1,0 +1,44 @@
+diff --git a/build_scripts/build.sh b/build_scripts/build.sh
+index d02beed0..5a50f2dd 100755
+--- a/build_scripts/build.sh
++++ b/build_scripts/build.sh
+@@ -113,7 +113,7 @@ fi
+ export PATH=${SOURCE_ROOT_DIR}/prebuilts/build-tools/${HOST_DIR}/bin:${PYTHON3_DIR}/bin:$PATH
+ 
+ # set nodejs and ohpm
+-EXPECTED_NODE_VERSION="14.21.1"
++EXPECTED_NODE_VERSION="18.20.1"
+ export PATH=${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/nodejs/node-v${EXPECTED_NODE_VERSION}-${NODE_PLATFORM}/bin:$PATH
+ export NODE_HOME=${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/nodejs/node-v${EXPECTED_NODE_VERSION}-${NODE_PLATFORM}
+ export PATH=${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/oh-command-line-tools/ohpm/bin:$PATH
+diff --git a/prebuilts_config.json b/prebuilts_config.json
+index c748fb1f..6e59e109 100644
+--- a/prebuilts_config.json
++++ b/prebuilts_config.json
+@@ -21,8 +21,7 @@
+                     "x86_64": [
+                         {
+                             "remote_url": "/nodejs/v14.21.1/node-v14.21.1-linux-x64.tar.gz",
+-                            "unzip_filename": "node-v14.21.1-linux-x64",
+-                            "symlink_src": "${unzip_dir}/node-v14.21.1-linux-x64"
++                            "unzip_filename": "node-v14.21.1-linux-x64"
+                         },
+                         {
+                             "remote_url": "/nodejs/v16.20.2/node-v16.20.2-linux-x64.tar.gz",
+@@ -30,7 +29,8 @@
+                         },
+                         {
+                             "remote_url": "/nodejs/v18.20.1/node-v18.20.1-linux-x64.tar.gz",
+-                            "unzip_filename": "node-v18.20.1-linux-x64"
++                            "unzip_filename": "node-v18.20.1-linux-x64",
++                            "symlink_src": "${unzip_dir}/node-v14.21.1-linux-x64"
+                         }
+                     ]
+                 },
+@@ -1031,4 +1031,4 @@
+             ]
+         }
+     ]
+-}
+\ No newline at end of file
++}

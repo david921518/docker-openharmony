@@ -14,8 +14,9 @@ git config --global user.email "david921518@qq.com"
 git config --global user.name "david921518"
 
 unset REPO_URL
+unset ALL_PROXY
 #export ALL_PROXY=http://127.0.0.1:7897/
-export ALL_PROXY=http://192.168.0.138:7897/
+#export ALL_PROXY=http://192.168.0.138:7897/
 
 git config --global http.postBuffer 524288000
 git config --global http.maxRequestBuffer 100M
