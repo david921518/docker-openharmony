@@ -48,7 +48,7 @@ repo forall -c 'git lfs pull'
 
 # patch build/prebuilts_config.json
 cd build/
-patch -p1 < ../../.repo/local_manifests/build_tools_use_node_18.patch
+patch -p1 < ../.repo/local_manifests/build_tools_use_node_18.patch
 cd ..
 
 
