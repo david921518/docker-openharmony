@@ -46,12 +46,16 @@ repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
 repo forall -c 'git lfs pull'
 
+# patch build/prebuilts_config.json
+cd build/
+patch -p1 < ../../.repo/local_manifests/build_tools_use_node_18.patch
+cd ..
+
+
 # download prebuilts
 bash build/prebuilts_download.sh
 
 #3) Apply all Patches
-patch -p1 < .repo/local_manifests/build_tool_use_node_18.patch
-
 cd vendor/ohemu
 patch -p1 < ../../.repo/local_manifests/ohemu_drivers_peripheral_audio_vendor_alsa_path_not_supported.patch
 cd ../../
@@ -59,6 +63,9 @@ cd ../../
 source build_oh-7.0-std_ohemu_x86_64_virt_env
 
 #./build.sh --product-name rk3568 --ccache | tee b_$(date '+%Y%m%d_%H%M%S').log
+#./build.sh --product-name x86_64_virt --ccache \
+#  --ninja-args=-j4 | tee b_$(date '+%Y%m%d_%H%M%S').log
+
 ./build.sh --product-name x86_64_virt \
   --deps-guard=false \
   --gn-args runtime_core_enable_codegen=false \
