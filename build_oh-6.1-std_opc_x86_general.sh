@@ -49,7 +49,7 @@ repo forall -c 'git lfs pull'
 
 # patch build/prebuilts_config.json
 cd build/
-patch -p1 < ../.repo/local_manifests/prebuilts_config_use_node_18.patch
+patch -p1 < ../.repo/local_manifests/build_tools_use_node_18.patch
 cd ..
 
 
@@ -57,10 +57,6 @@ cd ..
 bash build/prebuilts_download.sh
 
 #3) Apply all Patches
-cd build/build_scripts/
-patch -p1 < ../../.repo/local_manifests/build_tools_use_node_18.patch
-cd ../../
-
 #cd vendor/ohemu
 #patch -p1 < ../../.repo/local_manifests/ohemu_drivers_peripheral_audio_vendor_alsa_path_not_supported.patch
 #cd ../../
