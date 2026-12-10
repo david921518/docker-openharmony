@@ -7,9 +7,9 @@ cd $(dirname $0)
 SOURCE=$(pwd)/OHOS
 CCACHE=$(pwd)/ccache
 CONTAINER_HOME=/home/openharmony
-CONTAINER=ohos-opc-x86_general
+CONTAINER=ohos-6.1-phonas-x86_general
 REPOSITORY=david921518/openharmony
-TAG=OpenHarmony-v6.1-Release
+TAG=OpenHarmony-6.1-LTS
 FORCE_BUILD=0
 PRIVILEGED=
 ENVIRONMENT=

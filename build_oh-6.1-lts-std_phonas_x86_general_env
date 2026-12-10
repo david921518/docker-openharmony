@@ -8,3 +8,6 @@ export CCACHE_BASE=$PWD && export CCACHE_MAXSIZE=50G
 
 export WITH_SU=true
 #export WITH_TWRP=true
+
+export MSLITE_ENABLE_AVX512=on
+

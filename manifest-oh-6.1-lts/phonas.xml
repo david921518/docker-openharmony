@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="phonas" fetch="https://gitcode.com/phonas-top/" review="https://github.com/phonas-top/"/>
+  <!-- remote name="gh_phonas" fetch="https://github.com/phonas-top/" review="https://github.com/phonas-top/"/-->
+  <!-- remote name="gc_phonas" fetch="https://gitcode.com/phonas-top/" review="https://gitcode.com/phonas-top/"/-->
+
+  <project name="oh_vendor_phonas" path="vendor/phonas" groups="default,ohos:mini,ohos:small,ohos:standard,ohos:chipset" remote="phonas" revision="OpenHarmony-6.1-LTS"/>
+  <project name="oh_device_board_phonas" path="device/board/phonas" groups="default,ohos:mini,ohos:small,ohos:standard,ohos:chipset" remote="phonas" revision="OpenHarmony-6.1-LTS" />
+  <project name="oh_device_soc_phonas" path="device/soc/phonas" groups="default,ohos:mini,ohos:small,ohos:standard,ohos:chipset" remote="phonas" revision="OpenHarmony-6.1-LTS"/>
+
+</manifest>

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# build OpenHarmony v6.1 Release for opc x86_general
+# build OpenHarmony v6.1 LTS for PhoNAS x86_general
 
 sudo apt-get update
 sudo apt-get upgrade -y
@@ -34,13 +34,12 @@ sudo apt-get install -y git-lfs
 #git lfs install
 git lfs install --skip-repo
 
-#repo init -u https://gitcode.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v6.1-Release --no-repo-verify --no-clone-bundle
-#repo init -u https://gitcode.com/openharmony/manifest.git -b refs/tags/OpenHarmony-v6.1-Release --no-repo-verify --git-lfs --no-clone-bundle
-repo init -u https://gitcode.com/ohos-porting-communities/manifest.git -b OpenHarmony-6.1-Release --no-repo-verify --no-clone-bundle
+repo init -u https://gitcode.com/openharmony/manifest.git -b OpenHarmony-6.1-LTS --no-repo-verify --no-clone-bundle
+#repo init -u https://gitcode.com/openharmony/manifest.git -b OpenHarmony-6.1-LTS --no-repo-verify --git-lfs --no-clone-bundle
 
 mkdir -p .repo/local_manifests
-#cp -f manifest-oh-6.1/local_manifest.xml .repo/local_manifests/
-cp -f manifest-oh-6.1/*.patch .repo/local_manifests/
+cp -f manifest-oh-6.1-lts/phonas.xml .repo/local_manifests/
+cp -f manifest-oh-6.1-lts/*.patch .repo/local_manifests/
 
 #repo sync -c -j1 --force-sync
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
@@ -61,7 +60,7 @@ bash build/prebuilts_download.sh
 #patch -p1 < ../../.repo/local_manifests/ohemu_drivers_peripheral_audio_vendor_alsa_path_not_supported.patch
 #cd ../../
 
-source build_oh-6.1-std_opc_x86_general_env
+source build_oh-6.1-lts-std_phonas_x86_general_env
 
 #./build.sh --product-name x86_general \
 #  --deps-guard=false \
@@ -77,17 +76,19 @@ source build_oh-6.1-std_opc_x86_general_env
 #  --gn-args load_test_config=false \
 #  --gn-args use_thin_lto=false \
 #  --keep-ninja-going \
-#  --ninja-args=-j4 | tee b_$(date '+%Y%m%d_%H%M%S').log
+#  --ninja-args=-j2 | tee b_$(date '+%Y%m%d_%H%M%S').log
 
 
 #X86 general
 ./build.sh --product-name x86_general --ccache \
-  --ninja-args=-j4 | tee b_$(date '+%Y%m%d_%H%M%S').log
+  --gn-args enable_tee_client=false \
+  --ninja-args=-j2 | tee b_$(date '+%Y%m%d_%H%M%S').log
 
 
 #X86 qemu
-#./build.sh --product-name x86_general --ccache --gn-args=is_qemu=true \
-#  --ninja-args=-j4 | tee b_$(date '+%Y%m%d_%H%M%S').log
+#./build.sh --product-name x86_general --ccache --gn-args is_qemu=true \
+#  --gn-args enable_tee_client=false \
+#  --ninja-args=-j2 | tee b_$(date '+%Y%m%d_%H%M%S').log
 
 
 #cd out/x86_general/packages/phone/images

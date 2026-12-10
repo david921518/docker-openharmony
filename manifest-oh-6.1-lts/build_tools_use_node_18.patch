@@ -1,0 +1,107 @@
+diff --git a/build_scripts/build.sh b/build_scripts/build.sh
+index d02beed0..5a50f2dd 100755
+--- a/build_scripts/build.sh
++++ b/build_scripts/build.sh
+@@ -113,7 +113,7 @@ fi
+ export PATH=${SOURCE_ROOT_DIR}/prebuilts/build-tools/${HOST_DIR}/bin:${PYTHON3_DIR}/bin:$PATH
+ 
+ # set nodejs and ohpm
+-EXPECTED_NODE_VERSION="14.21.1"
++EXPECTED_NODE_VERSION="18.20.1"
+ export PATH=${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/nodejs/node-v${EXPECTED_NODE_VERSION}-${NODE_PLATFORM}/bin:$PATH
+ export NODE_HOME=${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/nodejs/node-v${EXPECTED_NODE_VERSION}-${NODE_PLATFORM}
+ export PATH=${SOURCE_ROOT_DIR}/prebuilts/build-tools/common/oh-command-line-tools/ohpm/bin:$PATH
+diff --git a/config/BUILDCONFIG.gn b/config/BUILDCONFIG.gn
+index ec1ca1a1..4ca0208b 100755
+--- a/config/BUILDCONFIG.gn
++++ b/config/BUILDCONFIG.gn
+@@ -397,7 +397,7 @@ is_wearable_product = "${target_platform}" == "wearable"
+ 
+ is_intellitv_product = "${target_platform}" == "intellitv"
+ 
+-if ((target_os == "ohos" && target_cpu == "x86_64") ||
++if (
+     device_company == "emulator") {
+   is_emulator = true
+ }
+diff --git a/config/ohos/BUILD.gn b/config/ohos/BUILD.gn
+index 26b10a17..c574afa8 100755
+--- a/config/ohos/BUILD.gn
++++ b/config/ohos/BUILD.gn
+@@ -77,6 +77,7 @@ config("runtime_library") {
+ 
+   # arm builds of libc++ starting in NDK r12 depend on unwind.
+   if (current_cpu == "arm" || current_cpu == "arm64" ||
++      current_cpu == "x86_64" ||
+       current_cpu == "riscv64") {
+     libs += [ "unwind" ]
+   }
+diff --git a/prebuilts_config.json b/prebuilts_config.json
+index 28529753..7c09ce20 100644
+--- a/prebuilts_config.json
++++ b/prebuilts_config.json
+@@ -22,8 +22,7 @@
+                     "x86_64": [
+                         {
+                             "remote_url": "/nodejs/v14.21.1/node-v14.21.1-linux-x64.tar.gz",
+-                            "unzip_filename": "node-v14.21.1-linux-x64",
+-                            "symlink_src": "${unzip_dir}/node-v14.21.1-linux-x64"
++                            "unzip_filename": "node-v14.21.1-linux-x64"
+                         },
+                         {
+                             "remote_url": "/nodejs/v16.20.2/node-v16.20.2-linux-x64.tar.gz",
+@@ -31,7 +30,8 @@
+                         },
+                         {
+                             "remote_url": "/nodejs/v18.20.1/node-v18.20.1-linux-x64.tar.gz",
+-                            "unzip_filename": "node-v18.20.1-linux-x64"
++                            "unzip_filename": "node-v18.20.1-linux-x64",
++                            "symlink_src": "${unzip_dir}/node-v18.20.1-linux-x64"
+                         }
+                     ]
+                 },
+diff --git a/prebuilts_service/operater.py b/prebuilts_service/operater.py
+index 3a69f10c..58cc7ae5 100644
+--- a/prebuilts_service/operater.py
++++ b/prebuilts_service/operater.py
+@@ -180,9 +180,9 @@ class OperateHanlder:
+                 result, error = npm_install(operate, OperateHanlder.global_args)
+                 if result:
+                     return
+-                print("npm install error, error info: %s", error)
++                print("npm install error, error info: %s" % error)
+             except Exception as e:
+-                print("An unexpected error occurred during npm install: %s", str(e))
++                print("An unexpected error occurred during npm install: %s" % str(e))
+                 error = str(e)
+             OperateHanlder.global_args.parallel_install = False
+ 
+@@ -198,11 +198,11 @@ class OperateHanlder:
+                         text=True,
+                         timeout=60
+                     )
+-                    print("npm debug log content:\n%s", result.stdout)
++                    print("npm debug log content:\n%s" % result.stdout)
+                 except subprocess.TimeoutExpired:
+                     print("Reading npm debug log timed out after 60 seconds.")
+                 except Exception as e:
+-                    print("Error reading npm debug log: %s", str(e))
++                    print("Error reading npm debug log: %s" % str(e))
+                 break
+ 
+         # 抛出最终异常
+diff --git a/subsystem_config.json b/subsystem_config.json
+index e73b9ac6..b15ffdd0 100644
+--- a/subsystem_config.json
++++ b/subsystem_config.json
+@@ -219,6 +219,10 @@
+     "path": "base/tee",
+     "name": "tee"
+   },
++  "phonas_soc_products": {
++    "path": "device/soc/phonas",
++    "name": "phonas_soc_products"
++  },
+   "llvmproject": {
+     "path": "toolchain/llvm-project",
+     "name": "llvmproject"
